@@ -2,25 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Solar Domination</title>
+<meta name="description" content="Solar Domination - a turn-based 4X game of the solar system, in the browser.">
+<link rel="icon" type="image/png" href="icon.png">
 <style>
-  :root { color-scheme: dark; }
-  body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center;
-    background: #06070d; color: #c8cede;
-    font: 16px/1.6 system-ui, "Segoe UI", sans-serif; text-align: center;
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05060b; }
+  /* The canvas fills the window; eframe follows its CSS size. */
+  #sd_canvas { display: block; width: 100%; height: 100%; outline: none; }
+  #sd_status {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 2rem; text-align: center; pointer-events: none;
+    color: #8b93a8; background: #05060b;
+    font: 16px/1.6 system-ui, "Segoe UI", sans-serif;
   }
-  main { padding: 2rem; max-width: 34rem; }
-  h1 { margin: 0 0 .5rem; font-size: 2rem; letter-spacing: .04em; font-weight: 600; color: #e8ecf6; }
-  p { margin: .4rem 0; color: #8b93a8; }
 </style>
 </head>
 <body>
-  <main>
-    <h1>Solar Domination</h1>
-    <p>The browser build is not here yet.</p>
-    <p>This page will hold the full game, single player against AI.</p>
-  </main>
+  <canvas id="sd_canvas"></canvas>
+  <p id="sd_status">Loading Solar Domination…</p>
+  <script type="module">
+    // The glue `wasm-bindgen --target web` writes; its start function runs `main`.
+    import init from "./sd_client.js";
+    init().catch((e) => {
+      const status = document.getElementById("sd_status");
+      if (status) status.textContent = "Solar Domination could not load: " + e;
+    });
+  </script>
 </body>
 </html>
