@@ -1,6 +1,6 @@
-# Image Credits
+# Images used in Solar Domination
 
-This inventory covers the image files currently in this folder. Each row is cleared for use in the game under the terms stated and records the date its source page and licence were last checked.
+This inventory covers every image used in Solar Domination. Each row is cleared for use in the game under the terms stated and records the date its source page and licence were last checked.
 When a file is added or its source is rechecked, add or update its row and set its last-checked date.
 
 ## Sources and reuse terms
