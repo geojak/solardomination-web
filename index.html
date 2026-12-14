@@ -9,7 +9,30 @@
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #05060b; }
   /* The canvas fills the window; eframe follows its CSS size. */
-  #sd_canvas { display: block; width: 100%; height: 100%; outline: none; }
+  #sd_canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+  body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+  /* The touch controls hint, shown once a page load on phones and tablets. */
+  #sd_touch {
+    position: absolute; inset: 0; display: none;
+    padding: .5rem; background: rgba(5, 6, 11, 0.92); z-index: 10; overflow: auto;
+    color: #c9cfdd; font: 14px/1.35 system-ui, "Segoe UI", sans-serif;
+  }
+  #sd_touch.show { display: flex; }
+  #sd_touch .box {
+    /* margin: auto centres it, yet lets a too-tall box scroll from its top. */
+    max-width: 30rem; margin: auto; padding: .8rem 1.2rem; border: 1px solid #2a3350; border-radius: 10px;
+    background: #0c1020;
+  }
+  #sd_touch h1 { margin: 0 0 .4rem; font-size: 1.15rem; color: #e8ecf6; }
+  #sd_touch table { border-collapse: collapse; margin: 0 0 .5rem; }
+  #sd_touch td { padding: .15rem .6rem .15rem 0; vertical-align: top; }
+  #sd_touch td:first-child { color: #8fb4ff; white-space: nowrap; }
+  #sd_touch .turn { margin: 0 0 .3rem; color: #ffd27a; }
+  #sd_touch .note { margin: 0 0 .6rem; color: #8b93a8; font-size: .9em; }
+  #sd_touch button {
+    width: 100%; padding: .6rem; border: 0; border-radius: 6px;
+    background: #3a63c9; color: #fff; font: inherit; font-weight: 600;
+  }
   #sd_status {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
     margin: 0; padding: 2rem; text-align: center; pointer-events: none;
@@ -21,6 +44,41 @@
 <body>
   <canvas id="sd_canvas"></canvas>
   <p id="sd_status">Loading Solar Domination…</p>
+  <div id="sd_touch" role="dialog" aria-labelledby="sd_touch_title">
+    <div class="box">
+      <h1 id="sd_touch_title">Touch controls</h1>
+      <table>
+        <tr><td>Tap</td><td>Select, press a button</td></tr>
+        <tr><td>Drag</td><td>Move the map, scroll a list</td></tr>
+        <tr><td>Pinch</td><td>Zoom the map</td></tr>
+        <tr><td>Swipe up</td><td>Go back</td></tr>
+        <tr><td>Swipe left</td><td>Next target</td></tr>
+        <tr><td>Swipe right</td><td>Previous target</td></tr>
+        <tr><td>Swipe down</td><td>Open the planet's surface</td></tr>
+        <tr><td>Hold a finger</td><td>Show details and all labels</td></tr>
+      </table>
+      <p class="turn">Turn your device sideways: the game is made for a wide screen.</p>
+      <p class="note">Swipes work on the map.</p>
+      <button id="sd_touch_ok" type="button">Got it</button>
+    </div>
+  </div>
+  <script>
+    // Phones and tablets (a touchscreen as the main pointer) get the touch controls hint.
+    // "Got it" also asks for full screen in landscape where the browser allows it.
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      const hint = document.getElementById("sd_touch");
+      hint.classList.add("show");
+      document.getElementById("sd_touch_ok").addEventListener("click", () => {
+        hint.classList.remove("show");
+        const el = document.documentElement;
+        if (el.requestFullscreen) {
+          el.requestFullscreen()
+            .then(() => screen.orientation && screen.orientation.lock("landscape"))
+            .catch(() => {});
+        }
+      });
+    }
+  </script>
   <script type="module">
     // The glue `wasm-bindgen --target web` writes; its start function runs `main`.
     import init from "./sd_client.js";
