@@ -8,8 +8,9 @@ The game's code was generated with AI (Anthropic's Claude). That includes everyt
 - the sound effects, which the code synthesizes;
 - the in-game text: labels, tooltips, tips and messages, and this package's README.
 
-One image in the game was generated with AI: the portrait of the dwarf planet Haumea
-(made with Google Gemini).
+Two images in the game were made with AI (Google Gemini): the portrait of the dwarf
+planet Haumea, generated from scratch, and the portrait of Uranus's moon Ariel, an
+AI-enhanced version of Kevin M. Gill's processed Voyager 2 photograph (NASA/JPL-Caltech).
 
 Not made with AI: the other planet and space photographs (sources in CREDITS.md) and the
 music by AlkaKrab.
