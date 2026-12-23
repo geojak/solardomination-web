@@ -6,7 +6,9 @@ The game's code was generated with AI (Anthropic's Claude). That includes everyt
 - the icons and every graphic the game draws itself: surface tiles, units, ships, map
   markers and effects;
 - the sound effects, which the code synthesizes;
-- the in-game text: labels, tooltips, tips and messages, and this package's README.
+- the in-game text: labels, tooltips, tips and messages, and this package's README;
+- the translations of that text into German, French, Spanish, Portuguese (Brazil), Polish,
+  Russian, Ukrainian, Turkish and Simplified Chinese.
 
 Two images in the game were made with AI (Google Gemini): the portrait of the dwarf
 planet Haumea, generated from scratch, and the portrait of Uranus's moon Ariel, an
