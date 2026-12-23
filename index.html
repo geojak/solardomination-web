@@ -78,8 +78,10 @@
   </script>
   <script type="module">
     // The glue `wasm-bindgen --target web` writes; its start function runs `main`.
-    import init from "./sd_client.js";
-    init().catch((e) => {
+    // tools/build_web.ps1 adds `?v=<hash>` to both files, so that a reload after an update
+    // never runs the browser's cached copy of the old build.
+    import init from "./sd_client.js?v=A433AC927648F289";
+    init({ module_or_path: "./sd_client_bg.wasm?v=A433AC927648F289" }).catch((e) => {
       const status = document.getElementById("sd_status");
       if (status) status.textContent = "Solar Domination could not load: " + e;
     });
