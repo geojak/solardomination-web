@@ -13,7 +13,7 @@
   body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
   /* eframe's hidden text input is added to body: WebKit may refuse typing without this. */
   input, textarea { -webkit-user-select: text; user-select: text; }
-  /* The touch controls hint, shown once a page load on phones and tablets. */
+  /* The touch controls hint, shown once a page load on phones and tablets (sdShowTouchHint). */
   #sd_touch {
     position: absolute; inset: 0; display: none;
     padding: .5rem; background: rgba(5, 6, 11, 0.92); z-index: 10; overflow: auto;
@@ -47,41 +47,44 @@
   <p id="sd_status">Loading Solar Domination…</p>
   <div id="sd_touch" role="dialog" aria-labelledby="sd_touch_title">
     <div class="box">
-      <h1 id="sd_touch_title">Touch controls</h1>
+      <!-- The game fills in the texts (HINT in touch.rs), in the player's language. -->
+      <h1 id="sd_touch_title" data-text></h1>
       <table>
-        <tr><td>Tap</td><td>Select, press a button</td></tr>
-        <tr><td>Drag</td><td>Move the map, scroll a list</td></tr>
-        <tr><td>Pinch</td><td>Zoom the map</td></tr>
-        <tr><td>Hold a finger</td><td>Show details and all labels; details stay after you lift</td></tr>
-        <tr><td>Buttons on the left</td><td>Menu, Back, colonies, open surface, Capitol</td></tr>
+        <tr><td data-text></td><td data-text></td></tr>
+        <tr><td data-text></td><td data-text></td></tr>
+        <tr><td data-text></td><td data-text></td></tr>
+        <tr><td data-text></td><td data-text></td></tr>
+        <tr><td data-text></td><td data-text></td></tr>
       </table>
-      <p class="turn">Turn your device sideways: the game is made for a wide screen.</p>
-      <button id="sd_touch_ok" type="button">Got it</button>
+      <p class="turn" data-text></p>
+      <button id="sd_touch_ok" type="button" data-text></button>
     </div>
   </div>
   <script>
-    // Phones and tablets (a touchscreen as the main pointer) get the touch controls hint.
-    // "Got it" also asks for full screen in landscape where the browser allows it.
-    if (window.matchMedia("(pointer: coarse)").matches) {
+    // Phones and tablets get the touch controls hint: the game calls this once a page load,
+    // on a first start after the player has chosen a language.
+    window.sdShowTouchHint = (texts) => {
       const hint = document.getElementById("sd_touch");
+      hint.querySelectorAll("[data-text]").forEach((e, i) => { e.textContent = texts[i]; });
       hint.classList.add("show");
-      document.getElementById("sd_touch_ok").addEventListener("click", () => {
-        hint.classList.remove("show");
-        const el = document.documentElement;
-        if (el.requestFullscreen) {
-          el.requestFullscreen()
-            .then(() => screen.orientation && screen.orientation.lock("landscape"))
-            .catch(() => {});
-        }
-      });
-    }
+    };
+    // "Got it" also asks for full screen in landscape where the browser allows it.
+    document.getElementById("sd_touch_ok").addEventListener("click", () => {
+      document.getElementById("sd_touch").classList.remove("show");
+      const el = document.documentElement;
+      if (el.requestFullscreen) {
+        el.requestFullscreen()
+          .then(() => screen.orientation && screen.orientation.lock("landscape"))
+          .catch(() => {});
+      }
+    });
   </script>
   <script type="module">
     // The glue `wasm-bindgen --target web` writes; its start function runs `main`.
     // tools/build_web.ps1 adds `?v=<hash>` to both files, so that a reload after an update
     // never runs the browser's cached copy of the old build.
-    import init from "./sd_client.js?v=A433AC92FC0AFF46";
-    init({ module_or_path: "./sd_client_bg.wasm?v=A433AC92FC0AFF46" }).catch((e) => {
+    import init from "./sd_client.js?v=1BC9DDA764CA3C94";
+    init({ module_or_path: "./sd_client_bg.wasm?v=1BC9DDA764CA3C94" }).catch((e) => {
       const status = document.getElementById("sd_status");
       if (status) status.textContent = "Solar Domination could not load: " + e;
     });
