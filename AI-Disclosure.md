@@ -10,9 +10,6 @@ The game's code was generated with AI (Anthropic's Claude). That includes everyt
 - the translations of that text into German, French, Spanish, Portuguese (Brazil), Polish,
   Russian, Ukrainian, Turkish and Simplified Chinese.
 
-The spaceship and the explosion seen in space fights were modelled and rendered in Blender by
-scripts that Claude wrote (`tools/ship_art`).
-
 Two images in the game were made with AI (Google Gemini): the portrait of the dwarf
 planet Haumea, generated from scratch, and the portrait of Uranus's moon Ariel, an
 AI-enhanced version of Kevin M. Gill's processed Voyager 2 photograph (NASA/JPL-Caltech).
